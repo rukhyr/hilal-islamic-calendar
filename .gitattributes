@@ -1,0 +1,13 @@
+# Ensure Linux-friendly LF endings for CI and Gradle scripts
+gradlew text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binary assets
+*.jar binary
+*.png binary
+*.webp binary
+*.ico binary
+*.keystore binary
+*.jks binary

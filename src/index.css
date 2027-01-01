@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-urdu: "Noto Naskh Arabic", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+
+  --color-emerald-950: #041d16;
+  --color-emerald-900: #063b2c;
+  --color-emerald-800: #065f46;
+  --color-emerald-700: #047857;
+  --color-gold-300: #f3dc97;
+  --color-gold-400: #d9b45a;
+  --color-gold-500: #c49430;
+  --color-gold-600: #9f751d;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f6f2e8;
+  --bg-accent: #ece5d4;
+  --surface: #ffffff;
+  --surface-elevated: #fbf9f4;
+  --surface-subtle: #efeae0;
+  --text: #10261e;
+  --text-muted: #4b6158;
+  --border: rgba(6, 78, 59, 0.14);
+  --border-strong: rgba(6, 78, 59, 0.24);
+  --primary: #065f46;
+  --primary-btn: #065f46;
+  --primary-soft: rgba(6, 95, 70, 0.11);
+  --primary-fg: #ffffff;
+  --accent: #9a6e16;
+  --accent-bright: #c49430;
+  --accent-soft: rgba(196, 148, 48, 0.14);
+  --hero-from: #07533d;
+  --hero-mid: #05392a;
+  --hero-to: #03261c;
+  --hero-border: rgba(217, 180, 90, 0.34);
+  --shadow-card: 0 8px 28px -12px rgba(4, 41, 30, 0.14), 0 1px 2px rgba(4, 41, 30, 0.06);
+  --shadow-hero: 0 22px 48px -20px rgba(4, 41, 30, 0.48);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --danger: #b42318;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #071612;
+  --bg-accent: #0b221c;
+  --surface: #0d221c;
+  --surface-elevated: #122d25;
+  --surface-subtle: #102a22;
+  --text: #f3efe3;
+  --text-muted: #9eb3aa;
+  --border: rgba(217, 180, 90, 0.16);
+  --border-strong: rgba(217, 180, 90, 0.3);
+  --primary: #34d399;
+  --primary-btn: #0b6b4f;
+  --primary-soft: rgba(52, 211, 153, 0.14);
+  --primary-fg: #ffffff;
+  --accent: #e0bf6a;
+  --accent-bright: #f2d98b;
+  --accent-soft: rgba(224, 191, 106, 0.14);
+  --hero-from: #0c4735;
+  --hero-mid: #082e23;
+  --hero-to: #051c15;
+  --hero-border: rgba(224, 191, 106, 0.28);
+  --shadow-card: 0 12px 32px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-hero: 0 24px 52px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(242, 217, 139, 0.16);
+  --nav-bg: rgba(9, 27, 22, 0.9);
+  --danger: #f97066;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -10%, var(--primary-soft), transparent 70%),
+      radial-gradient(ellipse 65% 40% at 88% 8%, var(--accent-soft), transparent 65%);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  html[lang="ur"] body {
+    font-family: var(--font-urdu);
+    line-height: 1.75;
+  }
+
+  button,
+  [role="button"],
+  input,
+  select {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+}
+
+.font-arabic-display {
+  font-family: var(--font-arabic);
+}
+
+.font-sans-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.islamic-hero {
+  background: linear-gradient(155deg, var(--hero-from) 0%, var(--hero-mid) 56%, var(--hero-to) 100%);
+  border: 1px solid var(--hero-border);
+  box-shadow: var(--shadow-hero);
+  position: relative;
+  overflow: hidden;
+}
+
+.islamic-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.islamic-card-elevated {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.islamic-lattice-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23E5C268' stroke-width='0.9'%3E%3Cpath d='M32 4L40 24L60 32L40 40L32 60L24 40L4 32L24 24Z'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)' opacity='0.55'/%3E%3Ccircle cx='32' cy='32' r='4' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.arch-divider {
+  border-radius: 999px 999px 28px 28px;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #f8e7af 0%, #e0b95a 52%, #c9962d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

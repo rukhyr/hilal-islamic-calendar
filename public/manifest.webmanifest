@@ -1,0 +1,17 @@
+{
+  "name": "ہلال کیلنڈر — Hilal Islamic Calendar",
+  "short_name": "Hilal",
+  "description": "Bilingual Urdu & English Islamic Hijri calendar with moon sighting adjustment and Islamic events.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#063B2C",
+  "theme_color": "#063B2C",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
