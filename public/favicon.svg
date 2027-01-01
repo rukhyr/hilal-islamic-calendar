@@ -1,19 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0A5C44"/>
-      <stop offset="100%" stop-color="#04291E"/>
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="100%" stop-color="#EAE0CA"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F2D98B"/>
-      <stop offset="100%" stop-color="#C49430"/>
+    <linearGradient id="flagGrad" x1="0" y1="0" x2="1" y2="0.65">
+      <stop offset="0%" stop-color="#18BD6E"/>
+      <stop offset="52%" stop-color="#0B8F52"/>
+      <stop offset="100%" stop-color="#066539"/>
+    </linearGradient>
+    <linearGradient id="flagHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5EEBA1" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#034025" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="poleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F6E2A2"/>
+      <stop offset="55%" stop-color="#D4A63B"/>
+      <stop offset="100%" stop-color="#9A6E18"/>
     </linearGradient>
   </defs>
   <rect width="128" height="128" rx="28" fill="url(#bg)"/>
-  <g transform="translate(64 64)" fill="none" stroke="url(#gold)" stroke-opacity="0.22" stroke-width="2">
-    <rect x="-38" y="-38" width="76" height="76" rx="6"/>
-    <rect x="-38" y="-38" width="76" height="76" rx="6" transform="rotate(45)"/>
-  </g>
-  <path d="M74 30a34 34 0 1 0 24 58 28 28 0 1 1-24-58z" fill="url(#gold)"/>
-  <polygon points="86,34 88.6,41.6 96.6,41.8 90.2,46.6 92.6,54.2 86,49.6 79.4,54.2 81.8,46.6 75.4,41.8 83.4,41.6" fill="#F2D98B"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="none" stroke="#C99E3C" stroke-opacity="0.32" stroke-width="2"/>
+  <!-- Soft grounded shadow -->
+  <ellipse cx="44" cy="106" rx="18" ry="4" fill="#064E3B" opacity="0.14"/>
+  <!-- Waving Green Flag (no moon, no star) -->
+  <path d="M36 33 C51 24, 69 40, 88 30 C95 26, 99 27, 100 31 L100 68 C99 71, 95 72, 88 75 C69 84, 51 68, 36 77 Z" fill="url(#flagGrad)"/>
+  <path d="M36 33 C51 24, 69 40, 88 30 C95 26, 99 27, 100 31 L100 68 C99 71, 95 72, 88 75 C69 84, 51 68, 36 77 Z" fill="url(#flagHighlight)"/>
+  <!-- Subtle silk edge sheen -->
+  <path d="M38 35 C52 27, 69 42, 88 32 C93 29.5, 97 29.5, 98.5 32" fill="none" stroke="#A7F3D0" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Gold Flagpole & Finial -->
+  <rect x="29" y="27" width="8" height="79" rx="4" fill="url(#poleGrad)"/>
+  <circle cx="33" cy="24" r="6.5" fill="url(#poleGrad)"/>
+  <circle cx="31.2" cy="22.2" r="2" fill="#FFF7DA" opacity="0.8"/>
 </svg>

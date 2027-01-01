@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   plugins: {
     SplashScreen: {
       launchShowDuration: 1100,
-      backgroundColor: '#063B2C',
+      backgroundColor: '#F8F3E6',
       showSpinner: false,
       androidSplashResourceName: 'splash',
       splashFullScreen: true,
