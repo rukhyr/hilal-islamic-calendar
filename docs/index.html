@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hilal Islamic Calendar — Urdu & English Hijri Almanac</title>
+    <meta
+      name="description"
+      content="Hilal Calendar: 100% offline bilingual Urdu & English Islamic Hijri calendar, Prayer Times, Qibla Compass, Ahl al-Bayt (AS) days, 3 Home Screen Widgets & Reminders."
+    />
+    <style>
+      :root {
+        --bg: #061813;
+        --surface: #0c261f;
+        --border: rgba(224, 191, 106, 0.22);
+        --gold: #f2d98b;
+        --emerald: #0b6b4f;
+        --text: #f3efe3;
+        --muted: #a4b8af;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background:
+          radial-gradient(ellipse 80% 45% at 50% -5%, rgba(16, 185, 129, 0.16), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        padding: 36px 16px 48px;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .icon {
+        width: 88px;
+        height: 88px;
+        border-radius: 22px;
+        box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+        border: 2px solid var(--border);
+      }
+      h1 {
+        margin: 18px 0 6px;
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 0 auto 24px;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 34px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      .btn-primary {
+        background: var(--emerald);
+        color: #ffffff;
+        box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.55);
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--gold);
+        border: 1px solid var(--border);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        text-align: left;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px 18px;
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 0.95rem;
+        color: var(--gold);
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 38px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      footer a { color: var(--gold); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="Hilal Calendar icon">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FCF9F2"/>
+            <stop offset="100%" stop-color="#EAE0CA"/>
+          </linearGradient>
+          <linearGradient id="flagGrad" x1="0" y1="0" x2="1" y2="0.65">
+            <stop offset="0%" stop-color="#18BD6E"/>
+            <stop offset="52%" stop-color="#0B8F52"/>
+            <stop offset="100%" stop-color="#066539"/>
+          </linearGradient>
+          <linearGradient id="poleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#F6E2A2"/>
+            <stop offset="55%" stop-color="#D4A63B"/>
+            <stop offset="100%" stop-color="#9A6E18"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+        <ellipse cx="44" cy="106" rx="18" ry="4" fill="#064E3B" opacity="0.14"/>
+        <path d="M36 33 C51 24, 69 40, 88 30 C95 26, 99 27, 100 31 L100 68 C99 71, 95 72, 88 75 C69 84, 51 68, 36 77 Z" fill="url(#flagGrad)"/>
+        <rect x="29" y="27" width="8" height="79" rx="4" fill="url(#poleGrad)"/>
+        <circle cx="33" cy="24" r="6.5" fill="url(#poleGrad)"/>
+      </svg>
+
+      <h1>Hilal Islamic Calendar</h1>
+      <p class="subtitle">
+        100% offline-first Urdu &amp; English Hijri calendar, prayer times, Qibla compass,
+        Ahl al-Bayt (AS) days, 3 home screen widgets, and quiet event reminders.
+      </p>
+
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href="https://github.com/rukhyr/hilal-islamic-calendar/releases/latest"
+        >
+          Download Latest Android APK
+        </a>
+        <a class="btn btn-secondary" href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Hijri &amp; Moon Sighting</h2>
+          <p>Umm al-Qura engine with −2 to +2 day manual Ruet-e-Hilal adjustment across app, widgets &amp; alerts.</p>
+        </article>
+        <article class="card">
+          <h2>Prayer Times &amp; Qibla</h2>
+          <p>Offline Karachi, Jafari, MWL &amp; Umm al-Qura timings, Hanafi/Shafi Asr, 28 cities + GPS &amp; compass.</p>
+        </article>
+        <article class="card">
+          <h2>Ahl al-Bayt (AS) &amp; Events</h2>
+          <p>45+ annual dates including all 12 Imams, Bibi Fatima (SA), Arbaeen, Eid-e-Ghadeer &amp; Aamaal cards.</p>
+        </article>
+        <article class="card">
+          <h2>3 Widgets &amp; Top Bar</h2>
+          <p>4×2 full, 4×1 slim strip &amp; 2×2 tile widgets plus quiet status-bar Hijri date indicator.</p>
+        </article>
+      </section>
+
+      <footer>
+        <p>
+          Zero ads • Zero tracking • 100% Offline &nbsp;|&nbsp;
+          <a href="./privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="https://github.com/rukhyr/hilal-islamic-calendar">GitHub</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

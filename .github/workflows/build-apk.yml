@@ -5,6 +5,10 @@ on:
     branches:
       - main
       - master
+    paths-ignore:
+      - 'docs/**'
+      - 'play-store/**'
+      - '**.md'
     tags:
       - 'v*'
   workflow_dispatch:
