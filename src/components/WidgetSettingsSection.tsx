@@ -181,7 +181,10 @@ export function WidgetSettingsSection({
           }`}
         >
           <div className="min-w-0 flex-1">
-            <p className="font-sans-num text-2xl font-extrabold leading-none tracking-tight">
+            <p
+              dir="ltr"
+              className="font-sans-num inline-block text-2xl font-extrabold leading-none tracking-tight"
+            >
               {clockText}
             </p>
             <p

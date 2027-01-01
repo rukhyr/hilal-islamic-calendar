@@ -311,10 +311,10 @@ export function TodayView({
             <LayoutGrid className="h-5 w-5" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-[var(--text)]">
+            <p className="text-sm font-bold leading-snug text-[var(--text)]">
               {t.todayWidgetShortcut}
             </p>
-            <p className="truncate text-xs text-[var(--text-muted)]">
+            <p className="mt-0.5 text-xs leading-snug text-[var(--text-muted)]">
               {t.todayWidgetShortcutSub}
             </p>
           </div>
