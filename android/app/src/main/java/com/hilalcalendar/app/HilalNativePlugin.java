@@ -5,7 +5,9 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
@@ -35,11 +37,32 @@ public class HilalNativePlugin extends Plugin {
         String numerals = call.getString("numerals", HilalPrefs.getNumerals(ctx));
         String theme = call.getString("theme", HilalPrefs.isDarkTheme(ctx) ? "dark" : "light");
         boolean statusBarEnabled = call.getBoolean("statusBarEnabled", HilalPrefs.isStatusBarEnabled(ctx));
+        boolean remindersEnabled = call.getBoolean("remindersEnabled", HilalPrefs.isRemindersEnabled(ctx));
+        boolean remindDayBefore = call.getBoolean("remindDayBefore", HilalPrefs.isRemindDayBefore(ctx));
+        boolean remindSameDay = call.getBoolean("remindSameDay", HilalPrefs.isRemindSameDay(ctx));
+        boolean remindJumuah = call.getBoolean("remindJumuah", HilalPrefs.isRemindJumuah(ctx));
+        boolean remindAyyamAlBeed = call.getBoolean("remindAyyamAlBeed", HilalPrefs.isRemindAyyamAlBeed(ctx));
 
-        HilalPrefs.save(ctx, language, moonOffset, numerals, theme, statusBarEnabled);
+        HilalPrefs.save(
+                ctx,
+                language,
+                moonOffset,
+                numerals,
+                theme,
+                statusBarEnabled,
+                remindersEnabled,
+                remindDayBefore,
+                remindSameDay,
+                remindJumuah,
+                remindAyyamAlBeed
+        );
+
         HilalDateWidgetProvider.updateAllWidgets(ctx);
+        HilalStripWidgetProvider.updateAllWidgets(ctx);
+        HilalTileWidgetProvider.updateAllWidgets(ctx);
         HilalDateWidgetProvider.scheduleNextMidnightRefresh(ctx);
         HilalStatusNotification.refreshIfEnabled(ctx);
+        HilalReminderScheduler.scheduleUpcoming(ctx);
 
         call.resolve(buildStatusObject(ctx));
     }
@@ -53,8 +76,8 @@ public class HilalNativePlugin extends Plugin {
     public void requestNotificationPermission(PluginCall call) {
         Context ctx = getContext();
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || HilalStatusNotification.hasPermission(ctx)) {
-            HilalPrefs.setStatusBarEnabled(ctx, true);
             HilalStatusNotification.refreshIfEnabled(ctx);
+            HilalReminderScheduler.scheduleUpcoming(ctx);
             JSObject out = buildStatusObject(ctx);
             out.put("granted", HilalStatusNotification.hasPermission(ctx));
             call.resolve(out);
@@ -69,8 +92,8 @@ public class HilalNativePlugin extends Plugin {
         boolean granted = getPermissionState("notifications") == PermissionState.GRANTED
                 || HilalStatusNotification.hasPermission(ctx);
         if (granted) {
-            HilalPrefs.setStatusBarEnabled(ctx, true);
-            HilalStatusNotification.show(ctx);
+            HilalStatusNotification.refreshIfEnabled(ctx);
+            HilalReminderScheduler.scheduleUpcoming(ctx);
         } else {
             HilalPrefs.setStatusBarEnabled(ctx, false);
             HilalStatusNotification.cancel(ctx);
@@ -97,6 +120,29 @@ public class HilalNativePlugin extends Plugin {
         }
         out.put("supported", false);
         out.put("requested", false);
+        call.resolve(out);
+    }
+
+    @PluginMethod
+    public void sendTestReminder(PluginCall call) {
+        HilalReminderScheduler.sendTestReminder(getContext());
+        JSObject out = new JSObject();
+        out.put("sent", true);
+        call.resolve(out);
+    }
+
+    @PluginMethod
+    public void openAppInfoSettings(PluginCall call) {
+        JSObject out = new JSObject();
+        try {
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.fromParts("package", getContext().getPackageName(), null));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+            out.put("opened", true);
+        } catch (Throwable ignored) {
+            out.put("opened", false);
+        }
         call.resolve(out);
     }
 

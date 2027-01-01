@@ -4,6 +4,7 @@ import { BottomNav, type AppTab } from './components/BottomNav.tsx';
 import { CalendarView, type CalendarMode } from './components/CalendarView.tsx';
 import { DateDetailSheet } from './components/DateDetailSheet.tsx';
 import { EventsView } from './components/EventsView.tsx';
+import { PrayerView } from './components/PrayerView.tsx';
 import { SettingsView } from './components/SettingsView.tsx';
 import { TodayView } from './components/TodayView.tsx';
 import { UI_STRINGS } from './data/i18n.ts';
@@ -16,6 +17,13 @@ import {
 } from './lib/hijri.ts';
 import { consumeNativeLaunchDetails, syncNativeWidgetAndStatus } from './lib/hilalNative.ts';
 import { hideNativeSplash, lightHaptic, syncNativeChrome } from './lib/native.ts';
+import {
+  createNote,
+  loadNotes,
+  saveNotes,
+  type PersonalNote,
+  type PersonalNoteRecurrence,
+} from './lib/notes.ts';
 import { loadSettings, saveSettings, type AppSettings } from './lib/storage.ts';
 
 function resolveIsDark(pref: AppSettings['theme']): boolean {
@@ -29,6 +37,7 @@ function resolveIsDark(pref: AppSettings['theme']): boolean {
 
 export function App() {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
+  const [notes, setNotes] = useState<PersonalNote[]>(() => loadNotes());
   const [activeTab, setActiveTab] = useState<AppTab>('today');
   const [calendarMode, setCalendarMode] = useState<CalendarMode>('hijri');
   const [today, setToday] = useState<GregorianDate>(() => getTodayGregorian());
@@ -69,10 +78,14 @@ export function App() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Persist settings
+  // Persist settings & notes
   useEffect(() => {
     saveSettings(settings);
   }, [settings]);
+
+  useEffect(() => {
+    saveNotes(notes);
+  }, [notes]);
 
   // Apply language direction & theme class on <html>
   useEffect(() => {
@@ -106,7 +119,7 @@ export function App() {
     void hideNativeSplash();
   }, []);
 
-  // Sync Home Screen Widget & Top Status Bar Date whenever preferences or date change
+  // Sync Home Screen Widgets, Status Bar Date & Offline Reminders to native Android
   useEffect(() => {
     void syncNativeWidgetAndStatus({
       language: settings.language,
@@ -114,8 +127,25 @@ export function App() {
       numerals: settings.numerals,
       theme: isDark ? 'dark' : 'light',
       statusBarEnabled: settings.statusBarEnabled,
+      remindersEnabled: settings.remindersEnabled,
+      remindDayBefore: settings.remindDayBefore,
+      remindSameDay: settings.remindSameDay,
+      remindJumuah: settings.remindJumuah,
+      remindAyyamAlBeed: settings.remindAyyamAlBeed,
     });
-  }, [settings.language, settings.moonOffset, settings.numerals, isDark, settings.statusBarEnabled, today]);
+  }, [
+    settings.language,
+    settings.moonOffset,
+    settings.numerals,
+    isDark,
+    settings.statusBarEnabled,
+    settings.remindersEnabled,
+    settings.remindDayBefore,
+    settings.remindSameDay,
+    settings.remindJumuah,
+    settings.remindAyyamAlBeed,
+    today,
+  ]);
 
   // Open Today's Date Details modal when launched from widget or status-bar notification
   useEffect(() => {
@@ -166,14 +196,39 @@ export function App() {
     void lightHaptic();
   };
 
+  const handleAddNote = (params: {
+    title: string;
+    body: string;
+    recurrence: PersonalNoteRecurrence;
+    gregorian: GregorianDate;
+    hijri: HijriDate;
+  }) => {
+    const created = createNote(params);
+    setNotes((prev) => [created, ...prev]);
+    void lightHaptic();
+  };
+
+  const handleDeleteNote = (id: string) => {
+    setNotes((prev) => prev.filter((n) => n.id !== id));
+    void lightHaptic();
+  };
+
+  const handleRestoreBackup = (nextSettings: AppSettings | null, restoredNotes: PersonalNote[]) => {
+    if (nextSettings) setSettings(nextSettings);
+    setNotes(restoredNotes);
+    void lightHaptic();
+  };
+
   const pageTitle =
     activeTab === 'today'
       ? t.appName
       : activeTab === 'calendar'
         ? t.calendarTitle
-        : activeTab === 'events'
-          ? t.eventsTitle
-          : t.settingsTitle;
+        : activeTab === 'prayer'
+          ? t.prayerTitle
+          : activeTab === 'events'
+            ? t.eventsTitle
+            : t.settingsTitle;
 
   return (
     <div className="min-h-dvh pb-[calc(5.2rem+var(--safe-bottom))]">
@@ -256,6 +311,7 @@ export function App() {
             showWhiteDays={settings.showWhiteDays}
             language={settings.language}
             numerals={settings.numerals}
+            notes={notes}
             mode={calendarMode}
             activeHijriMonth={activeHijriMonth}
             activeGregorianMonth={activeGregorianMonth}
@@ -265,6 +321,23 @@ export function App() {
             onGregorianMonthChange={setActiveGregorianMonth}
             onJumpToday={handleJumpToday}
             onSelectDate={handleOpenDate}
+          />
+        ) : null}
+
+        {activeTab === 'prayer' ? (
+          <PrayerView
+            today={today}
+            hijriToday={hijriToday}
+            language={settings.language}
+            numerals={settings.numerals}
+            cityId={settings.cityId}
+            customLocation={settings.customLocation}
+            prayerMethod={settings.prayerMethod}
+            asrSchool={settings.asrSchool}
+            onChangeCity={(cityId) => updateSettings({ cityId })}
+            onSetCustomLocation={(customLocation) => updateSettings({ customLocation })}
+            onChangeMethod={(prayerMethod) => updateSettings({ prayerMethod })}
+            onChangeAsr={(asrSchool) => updateSettings({ asrSchool })}
           />
         ) : null}
 
@@ -285,7 +358,9 @@ export function App() {
             hijriToday={hijriToday}
             isDark={isDark}
             settings={settings}
+            notes={notes}
             onUpdate={updateSettings}
+            onRestoreBackup={handleRestoreBackup}
             onOpenTodayDetails={() => handleOpenDate(today, hijriToday)}
           />
         ) : null}
@@ -307,6 +382,9 @@ export function App() {
           moonOffset={settings.moonOffset}
           language={settings.language}
           numerals={settings.numerals}
+          notes={notes}
+          onAddNote={handleAddNote}
+          onDeleteNote={handleDeleteNote}
           onClose={() => setDetailDate(null)}
         />
       ) : null}

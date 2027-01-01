@@ -1,14 +1,14 @@
 {
   "name": "hilal-islamic-calendar",
   "private": true,
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Hilal - Bilingual Urdu/English Islamic Hijri Calendar & Events mobile app (Capacitor Android APK)",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/hijri.test.mjs",
+    "test": "node --test tests/hijri.test.mjs tests/prayer.test.mjs",
     "typecheck": "tsc --noEmit",
     "cap:sync": "npm run build && cap sync android",
     "cap:open": "cap open android"
@@ -20,6 +20,7 @@
     "@capacitor/haptics": "^7.0.0",
     "@capacitor/splash-screen": "^7.0.0",
     "@capacitor/status-bar": "^7.0.0",
+    "@fontsource/amiri": "^6.0.2",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

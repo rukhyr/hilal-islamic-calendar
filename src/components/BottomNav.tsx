@@ -1,7 +1,7 @@
-import { CalendarDays, MoonStar, Settings2, Sparkles } from 'lucide-react';
+import { CalendarDays, Compass, MoonStar, Settings2, Sparkles } from 'lucide-react';
 import { UI_STRINGS, type AppLanguage } from '../data/i18n.ts';
 
-export type AppTab = 'today' | 'calendar' | 'events' | 'settings';
+export type AppTab = 'today' | 'calendar' | 'prayer' | 'events' | 'settings';
 
 interface BottomNavProps {
   activeTab: AppTab;
@@ -15,6 +15,7 @@ export function BottomNav({ activeTab, onSelect, language }: BottomNavProps) {
   const items: { id: AppTab; label: string; icon: typeof MoonStar }[] = [
     { id: 'today', label: t.tabToday, icon: MoonStar },
     { id: 'calendar', label: t.tabCalendar, icon: CalendarDays },
+    { id: 'prayer', label: t.tabPrayer, icon: Compass },
     { id: 'events', label: t.tabEvents, icon: Sparkles },
     { id: 'settings', label: t.tabSettings, icon: Settings2 },
   ];
@@ -28,7 +29,7 @@ export function BottomNav({ activeTab, onSelect, language }: BottomNavProps) {
         paddingBottom: 'max(0.5rem, var(--safe-bottom))',
       }}
     >
-      <div className="mx-auto grid max-w-lg grid-cols-4 gap-1 px-2 pt-1.5">
+      <div className="mx-auto grid max-w-lg grid-cols-5 gap-0.5 px-1.5 pt-1.5">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -38,7 +39,7 @@ export function BottomNav({ activeTab, onSelect, language }: BottomNavProps) {
               type="button"
               onClick={() => onSelect(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`group relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-2xl px-2 py-1.5 transition-colors duration-200 ${
+              className={`group relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 transition-colors duration-200 ${
                 isActive
                   ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
                   : 'text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]'
@@ -51,15 +52,15 @@ export function BottomNav({ activeTab, onSelect, language }: BottomNavProps) {
                 strokeWidth={isActive ? 2.2 : 1.85}
               />
               <span
-                className={`text-[11px] leading-tight font-semibold tracking-wide ${
-                  language === 'ur' ? 'text-[12.5px] leading-snug' : ''
+                className={`text-[10.5px] leading-tight font-semibold tracking-wide ${
+                  language === 'ur' ? 'text-[11.5px] leading-snug' : ''
                 }`}
               >
                 {item.label}
               </span>
               {isActive ? (
                 <span
-                  className="absolute top-0 h-0.5 w-8 rounded-full"
+                  className="absolute top-0 h-0.5 w-7 rounded-full"
                   style={{ backgroundColor: 'var(--accent-bright)' }}
                 />
               ) : null}

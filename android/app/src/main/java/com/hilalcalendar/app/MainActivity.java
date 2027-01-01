@@ -11,8 +11,11 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(HilalNativePlugin.class);
         super.onCreate(savedInstanceState);
         HilalDateWidgetProvider.updateAllWidgets(this);
+        HilalStripWidgetProvider.updateAllWidgets(this);
+        HilalTileWidgetProvider.updateAllWidgets(this);
         HilalDateWidgetProvider.scheduleNextMidnightRefresh(this);
         HilalStatusNotification.refreshIfEnabled(this);
+        HilalReminderScheduler.scheduleUpcoming(this);
     }
 
     @Override

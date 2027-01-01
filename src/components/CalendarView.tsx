@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CalendarSearch, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { getEventsForHijriDate } from '../data/events.ts';
+import { getNotesForDate, type PersonalNote } from '../lib/notes.ts';
 import {
   UI_STRINGS,
   formatDigits,
@@ -35,6 +36,7 @@ interface CalendarViewProps {
   showWhiteDays: boolean;
   language: AppLanguage;
   numerals: NumeralSystem;
+  notes: PersonalNote[];
   mode: CalendarMode;
   activeHijriMonth: { year: number; month: number };
   activeGregorianMonth: { year: number; month: number };
@@ -54,6 +56,7 @@ export function CalendarView({
   showWhiteDays,
   language,
   numerals,
+  notes,
   mode,
   activeHijriMonth,
   activeGregorianMonth,
@@ -264,6 +267,7 @@ export function CalendarView({
           {cells.map((cell) => {
             const events = getEventsForHijriDate(cell.hijri);
             const hasEvent = events.length > 0;
+            const hasNote = getNotesForDate(notes, cell.gregorian, cell.hijri).length > 0;
             const isSelected = cell.iso === selectedIso;
             const primaryNum = mode === 'hijri' ? cell.hijri.day : cell.gregorian.day;
             const secondaryNum = mode === 'hijri' ? cell.gregorian.day : cell.hijri.day;
@@ -314,7 +318,15 @@ export function CalendarView({
                       }}
                     />
                   ) : null}
-                  {whiteDay && !hasEvent ? (
+                  {hasNote ? (
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{
+                        backgroundColor: cell.isToday ? '#FFFFFF' : 'var(--primary)',
+                      }}
+                    />
+                  ) : null}
+                  {whiteDay && !hasEvent && !hasNote ? (
                     <span
                       className="h-1.5 w-1.5 rounded-full border"
                       style={{
@@ -333,6 +345,10 @@ export function CalendarView({
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-[var(--accent-bright)]" />
             {t.legendEvent}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
+            {t.legendNote}
           </span>
           {showWhiteDays ? (
             <span className="inline-flex items-center gap-1.5">

@@ -42,7 +42,10 @@ public class HilalDateWidgetProvider extends AppWidgetProvider {
                 || Intent.ACTION_BOOT_COMPLETED.equals(action)
                 || HilalPrefs.ACTION_REFRESH.equals(action)) {
             updateAllWidgets(context);
+            HilalStripWidgetProvider.updateAllWidgets(context);
+            HilalTileWidgetProvider.updateAllWidgets(context);
             HilalStatusNotification.refreshIfEnabled(context);
+            HilalReminderScheduler.scheduleUpcoming(context);
             scheduleNextMidnightRefresh(context);
         }
     }
@@ -64,7 +67,9 @@ public class HilalDateWidgetProvider extends AppWidgetProvider {
         Context appCtx = context.getApplicationContext();
         AppWidgetManager manager = AppWidgetManager.getInstance(appCtx);
         int[] ids = manager.getAppWidgetIds(new ComponentName(appCtx, HilalDateWidgetProvider.class));
-        return ids == null ? 0 : ids.length;
+        return (ids == null ? 0 : ids.length)
+                + HilalStripWidgetProvider.getWidgetCount(appCtx)
+                + HilalTileWidgetProvider.getWidgetCount(appCtx);
     }
 
     private static RemoteViews buildRemoteViews(Context context) {

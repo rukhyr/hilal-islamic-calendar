@@ -1,52 +1,31 @@
-# ہلال کیلنڈر — Hilal Islamic Calendar (Android APK)
+# ہلال کیلنڈر — Hilal Islamic Calendar `v2.0.0` (Android APK)
 
-**Bilingual Urdu (`اردو` RTL) & English (`LTR`) Islamic Hijri Calendar** built with React, TypeScript, Tailwind CSS v4, and Capacitor 7.
+**Bilingual Urdu (`اردو` RTL) & English (`LTR`) 100% offline-first Islamic Almanac** built with React, TypeScript, Tailwind CSS v4, and Capacitor 7.
 
-100% **offline-ready** — works without internet once installed on your phone.
+## Direct APK Download (No Zip, No Login)
+Har push par GitHub Actions automatically **direct `.apk`** build karke **Releases** tab par publish karta hai:
+- https://github.com/rukhyr/hilal-islamic-calendar/releases/latest
 
-## Features
-- **Today View (`آج` / `Today`)**: Sculptural Hijri date hero with Arabic month name, Gregorian date, Friday (`جمعۃ المبارک`) highlight, dynamic lunar phase illustration (`ہلال` → `بدر`), and lunar month progress bar.
-- **Moon Sighting Adjustment (`رویتِ ہلال`)**: Shift Hijri dates from **−2 to +2 days** globally across the entire app (ideal for Pakistan/India Ruet-e-Hilal vs Umm al-Qura).
-- **Monthly Calendar (`کیلنڈر` / `Calendar`)**: Toggle between **Hijri** and **Gregorian** month views, showing both dates in every cell, event markers, optional **Ayyam al-Beed** (13th, 14th, 15th) rings, and a built-in **Gregorian → Hijri date lookup**.
-- **Islamic Events & Ahl al-Bayt (`تہوار` / `اہلِ بیتؑ`)**: 45 Islamic dates, sacred nights, and **Wiladat & Shahadat days of Ahl al-Bayt (AS)** — including Hazrat Ali (AS), Hazrat Fatima Zahra (SA), all 12 Imams (AS), Hazrat Abbas (AS), Bibi Zainab (SA), Arbaeen, Eid-e-Ghadeer, and Day of Mubahila — with a dedicated `Ahl al-Bayt` (`اہلِ بیتؑ`) filter, Hijri year selector, countdowns, and widget/status-bar sync.
-- **Bilingual & Themed**: Instant **Urdu ↔ English** switch, **Emerald Dark / Parchment Light / System** theme toggle, **Western (`123`) ↔ Arabic-Indic (`١٢٣`)** numerals, and configurable week start day.
-- **Native Home Screen Widget (`v1.1.0`)**: Resizable `4×2` Emerald & Gold widget showing live clock (`TextClock`), Gregorian date, full Hijri date, Arabic month emblem, and event/Ayyam al-Beed badge. Updates automatically at midnight and whenever settings change.
-- **Status Bar Islamic Date (`v1.1.0`)**: Quiet persistent notification placing today's Hijri day numeral (`23`) beside the system clock and full Hijri/Gregorian details in the notification shade. Tapping either the widget or status bar notification opens **Today's Date Details** directly.
+## Features (`v2.0.0`)
+- **Today View (`آج`):** Sculptural Hijri date hero, bundled offline **Amiri** Arabic calligraphy, Gregorian date, Friday badge, live SVG moon phase, **−2..+2 moon-sighting adjuster**, next event countdown, and lunar month progress bar.
+- **Monthly Calendar (`کیلنڈر`):** **Hijri ↔ Gregorian** views, dual dates per cell, event markers, **Ayyam al-Beed** rings, **personal note dots**, quick Gregorian → Hijri converter, and full Date Detail sheet.
+- **Prayer Times & Qibla Compass (`نماز`):** 100% offline astronomical prayer times (Karachi UIS, Jafari, MWL, Umm al-Qura; Hanafi & Shafi Asr), **28 city presets + GPS**, Ramadan **Sehri / Iftar** labels, live next-prayer countdown, and great-circle **Qibla Compass** with Kaaba distance.
+- **Islamic Events & Ahl al-Bayt (`تہوار` / `اہلِ بیتؑ`):** 45 events including all **12 Imams**, Bibi Fatima Zahra (SA), Hazrat Abbas (AS), Bibi Zainab (SA), Arbaeen, Eid-e-Ghadeer, and Day of Mubahila, with **`اہلِ بیتؑ`** filter and **`ولادت` / `شہادت`** badges.
+- **Aamaal & Short Dua Cards:** Concise bilingual Dua / Tasbeeh / Aamaal recommendations inside Date Details for Ashura, Arbaeen, 13 Rajab, Shab-e-Miraj, 3/15 Sha’ban, Ramadan, Laylat-ul-Qadr, Eid, Arafah, Ghadeer, Ayyam al-Beed, and Jumu’ah.
+- **Personal Notes & JSON Backup:** Save custom annual Hijri or one-time Gregorian notes offline, and export/import full JSON backups in Settings.
+- **3 Native Android Home Screen Widgets:**
+  - `4×2` **Full Date & Time Widget** (live clock + Gregorian + Hijri + emblem + badge)
+  - `4×1` **Slim Date Strip**
+  - `2×2` **Compact Hijri Tile**
+- **Top Status Bar Islamic Date:** Persistent quiet notification displaying today's Hijri day numeral beside the system clock with full details in the shade — tap any widget or notification to open Today's Details directly.
+- **Offline Event Reminders:** Native `AlarmManager` alerts for events, Ahl al-Bayt (AS) days, Jumu’ah, and Ayyam al-Beed (day-before 8 PM & same-day 8 AM toggles + Test Reminder button).
+- **OEM Battery Guide & Signed Release Ready:** 1-tap App Info shortcut in Settings + optional signed release APK/AAB support via GitHub secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
+- **Clean Waving Green Flag Icon:** Custom generated Android adaptive/round/legacy launcher icons & splash screens.
 
----
-
-## APK Kaise Banayein (GitHub Actions Cloud Build — Free, No Local SDK Needed)
-
-Is PC par heavy Android Studio / Java SDK install kiye baghair aap **5 minute mein** real `.apk` download kar sakte hain:
-
-1. **GitHub** par aik naya repository banayein (maslan `hilal-islamic-calendar`).
-2. Is project ko push karein:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial Hilal Islamic Calendar app"
-   git branch -M main
-   git remote add origin https://github.com/<YOUR-USERNAME>/hilal-islamic-calendar.git
-   git push -u origin main
-   ```
-3. GitHub repo mein **Actions** tab kholein → **Build Android APK** workflow automatically chal jayega (ya manually **Run workflow** dabayein).
-4. Jab green tick aa jaye, run kholein aur neeche **Artifacts** se **`hilal-islamic-calendar-apk`** zip download karein.
-5. Zip extract karke **`hilal-islamic-calendar-v1.0.0-debug.apk`** apne Android phone par transfer karein aur install kar lein *(Android pooche to "Install unknown apps" allow karein)*.
-
-> **Note:** Debug APK seedha testing aur personal phone use ke liye ready hoti hai. Play Store ke liye release keystore se `./gradlew assembleRelease` sign kiya jata hai.
-
----
-
-## Local Commands (Development)
+## Local Development
 ```bash
 npm install
-npm test            # Run Hijri engine & offset round-trip unit tests
-npm run dev         # Start local Vite dev server
-npm run build       # Type-check & build production bundle
+npm test            # Hijri, Ahl al-Bayt, Prayer Times & Qibla tests
+npm run build       # Type-check & production Vite bundle
 npx cap sync android
 ```
-
-### App Metadata
-- **App Name:** Hilal Calendar (`ہلال کیلنڈر`)
-- **Package ID:** `com.hilalcalendar.app`
-- **Hijri Engine:** `Intl` Umm al-Qura (`islamic-umalqura`) with automatic offline Islamic Civil Tabular fallback.

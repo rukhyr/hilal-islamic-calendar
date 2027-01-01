@@ -8,18 +8,27 @@ export interface NativeWidgetStatus {
   widgetCount: number;
 }
 
+export interface NativeSyncOptions {
+  language: AppLanguage;
+  moonOffset: number;
+  numerals: NumeralSystem;
+  theme: 'dark' | 'light';
+  statusBarEnabled: boolean;
+  remindersEnabled: boolean;
+  remindDayBefore: boolean;
+  remindSameDay: boolean;
+  remindJumuah: boolean;
+  remindAyyamAlBeed: boolean;
+}
+
 interface HilalNativePluginInterface {
-  syncWidgetAndNotification(options: {
-    language: AppLanguage;
-    moonOffset: number;
-    numerals: NumeralSystem;
-    theme: 'dark' | 'light';
-    statusBarEnabled: boolean;
-  }): Promise<NativeWidgetStatus>;
+  syncWidgetAndNotification(options: NativeSyncOptions): Promise<NativeWidgetStatus>;
   getStatus(): Promise<NativeWidgetStatus>;
   requestNotificationPermission(): Promise<NativeWidgetStatus & { granted: boolean }>;
   pinWidget(): Promise<{ supported: boolean; requested: boolean }>;
   consumeLaunchIntent(): Promise<{ openDetails: boolean }>;
+  sendTestReminder(): Promise<{ sent: boolean }>;
+  openAppInfoSettings(): Promise<{ opened: boolean }>;
 }
 
 const HilalNative = registerPlugin<HilalNativePluginInterface>('HilalNative');
@@ -28,13 +37,9 @@ export function isAndroidNative(): boolean {
   return Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 }
 
-export async function syncNativeWidgetAndStatus(options: {
-  language: AppLanguage;
-  moonOffset: number;
-  numerals: NumeralSystem;
-  theme: 'dark' | 'light';
-  statusBarEnabled: boolean;
-}): Promise<NativeWidgetStatus | null> {
+export async function syncNativeWidgetAndStatus(
+  options: NativeSyncOptions
+): Promise<NativeWidgetStatus | null> {
   if (!isAndroidNative()) return null;
   try {
     return await HilalNative.syncWidgetAndNotification(options);
@@ -69,6 +74,26 @@ export async function requestPinHomeWidget(): Promise<{ supported: boolean; requ
     return await HilalNative.pinWidget();
   } catch {
     return { supported: false, requested: false };
+  }
+}
+
+export async function sendNativeTestReminder(): Promise<boolean> {
+  if (!isAndroidNative()) return false;
+  try {
+    const res = await HilalNative.sendTestReminder();
+    return Boolean(res?.sent);
+  } catch {
+    return false;
+  }
+}
+
+export async function openNativeAppInfo(): Promise<boolean> {
+  if (!isAndroidNative()) return false;
+  try {
+    const res = await HilalNative.openAppInfoSettings();
+    return Boolean(res?.opened);
+  } catch {
+    return false;
   }
 }
 

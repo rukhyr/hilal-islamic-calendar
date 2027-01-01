@@ -234,6 +234,10 @@ export function WidgetSettingsSection({
         <span>{t.addWidgetBtn}</span>
       </button>
 
+      <p className="text-center text-[11px] leading-relaxed text-[var(--text-muted)]">
+        {t.widgetSizesHint}
+      </p>
+
       {nativeStatus && nativeStatus.widgetCount > 0 ? (
         <p className="flex items-center justify-center gap-1.5 text-center text-xs font-semibold text-[var(--primary)]">
           <Smartphone className="h-3.5 w-3.5" />

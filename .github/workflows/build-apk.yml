@@ -5,10 +5,12 @@ on:
     branches:
       - main
       - master
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -47,14 +49,12 @@ jobs:
             echo "ERROR: sdkmanager not found under $SDK_DIR"
             exit 1
           fi
-          echo "Found sdkmanager: $SDKMANAGER"
 
           set +o pipefail
           yes | "$SDKMANAGER" --licenses > /dev/null
           set -o pipefail
 
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          ls -la "$SDK_DIR/platforms" "$SDK_DIR/build-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -62,7 +62,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Hijri calendar tests
+      - name: Run unit tests (Hijri, Ahl al-Bayt, Prayer, Qibla)
         run: npm test
 
       - name: Type-check and build web bundle
@@ -74,20 +74,64 @@ jobs:
       - name: Ensure Gradle wrapper is executable
         run: chmod +x android/gradlew
 
+      - name: Prepare optional release keystore
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/release.keystore
+            echo "has_keystore=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_keystore=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Rename and inspect APK
+      - name: Build Signed Release APK & AAB (when keystore secrets are configured)
+        if: steps.keystore.outputs.has_keystore == 'true'
+        working-directory: android
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/android/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Package APK outputs
         run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p artifacts
-          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/hilal-islamic-calendar-v1.2.0-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "artifacts/hilal-islamic-calendar-v${VERSION}.apk"
+          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk "artifacts/hilal-islamic-calendar-v${VERSION}-release.apk"
+          fi
+          if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then
+            cp android/app/build/outputs/bundle/release/app-release.aab "artifacts/hilal-islamic-calendar-v${VERSION}.aab"
+          fi
           ls -lh artifacts/
-          sha256sum artifacts/hilal-islamic-calendar-v1.2.0-debug.apk
+          sha256sum artifacts/*
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: hilal-islamic-calendar-apk
-          path: artifacts/hilal-islamic-calendar-v1.2.0-debug.apk
+          path: artifacts/*
           retention-days: 30
+
+      - name: Publish Direct APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${APP_VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* --clobber
+          else
+            gh release create "$TAG" artifacts/* \
+              --target "${{ github.sha }}" \
+              --title "Hilal Calendar ${TAG}" \
+              --notes "Direct APK download for Hilal Islamic Calendar ${TAG} (no zip extraction needed). Includes Prayer Times, Qibla Compass, 3 Home Screen Widgets (4×2, 4×1, 2×2), Status Bar Islamic Date, Offline Reminders, Ahl al-Bayt (AS) days, Aamaal cards, Personal Notes & Backup, Offline Amiri font, and Green Flag icon."
+          fi

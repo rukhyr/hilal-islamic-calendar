@@ -6,4 +6,8 @@
     <string name="custom_url_scheme">com.hilalcalendar.app</string>
     <string name="widget_label">Hilal Date &amp; Time</string>
     <string name="widget_description">Shows live time, Gregorian date, and Islamic Hijri date. Tap to open details.</string>
+    <string name="widget_strip_label">Hilal Date Strip (4×1)</string>
+    <string name="widget_strip_description">Slim clock + Islamic &amp; Gregorian date bar. Tap to open details.</string>
+    <string name="widget_tile_label">Hilal Hijri Tile (2×2)</string>
+    <string name="widget_tile_description">Compact square Hijri date tile. Tap to open details.</string>
 </resources>
