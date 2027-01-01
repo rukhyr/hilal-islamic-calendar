@@ -81,13 +81,13 @@ jobs:
       - name: Rename and inspect APK
         run: |
           mkdir -p artifacts
-          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/hilal-islamic-calendar-v1.1.1-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/hilal-islamic-calendar-v1.2.0-debug.apk
           ls -lh artifacts/
-          sha256sum artifacts/hilal-islamic-calendar-v1.1.1-debug.apk
+          sha256sum artifacts/hilal-islamic-calendar-v1.2.0-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: hilal-islamic-calendar-apk
-          path: artifacts/hilal-islamic-calendar-v1.1.1-debug.apk
+          path: artifacts/hilal-islamic-calendar-v1.2.0-debug.apk
           retention-days: 30

@@ -211,22 +211,63 @@ public final class HilalDateHelper {
 
     public static String getEventTitle(int month, int day, String lang) {
         boolean en = "en".equals(lang);
+        // Muharram
         if (month == 1 && day == 1) return en ? "Islamic New Year" : "نیا اسلامی سال";
         if (month == 1 && day == 9) return en ? "Day of Tasu’a" : "تاسوعہ (۹ محرم)";
-        if (month == 1 && day == 10) return en ? "Day of Ashura" : "یومِ عاشورہ";
+        if (month == 1 && day == 10) return en ? "Ashura — Imam Hussain (AS)" : "عاشورہ — شہادتِ امام حسینؑ";
+        if (month == 1 && day == 25) return en ? "Shahadat Imam Sajjad (AS)" : "شہادتِ امام زین العابدینؑ";
+        // Safar
+        if (month == 2 && day == 7) return en ? "Wiladat Imam Kazim (AS)" : "ولادتِ امام موسیٰ کاظمؑ";
+        if (month == 2 && day == 17) return en ? "Shahadat Imam Ridha (AS)" : "شہادتِ امام علی رضاؑ";
+        if (month == 2 && day == 20) return en ? "Arbaeen / Chehlum" : "اربعین / چہلمِ امام حسینؑ";
+        if (month == 2 && day == 28) return en ? "Shahadat Imam Hasan (AS)" : "شہادتِ امام حسن مجتبیٰؑ";
+        // Rabi' al-Awwal
         if (month == 3 && day == 1) return en ? "Start of Rabi' al-Awwal" : "آغازِ ربیع الاول";
+        if (month == 3 && day == 8) return en ? "Shahadat Imam Askari (AS)" : "شہادتِ امام حسن عسکریؑ";
         if (month == 3 && day == 12) return en ? "Eid Milad-un-Nabi ﷺ" : "میلاد النبی ﷺ";
+        if (month == 3 && day == 17) return en ? "Wiladat Imam Sadiq (AS)" : "ولادتِ امام جعفر صادقؑ";
+        // Rabi' al-Thani
+        if (month == 4 && day == 10) return en ? "Wiladat Imam Askari (AS)" : "ولادتِ امام حسن عسکریؑ";
+        // Jumada al-Ula
+        if (month == 5 && day == 5) return en ? "Wiladat Bibi Zainab (SA)" : "ولادتِ حضرت بی بی زینبؑ";
+        if (month == 5 && day == 15) return en ? "Wiladat Imam Sajjad (AS)" : "ولادتِ امام زین العابدینؑ";
+        // Jumada al-Thani
+        if (month == 6 && day == 3) return en ? "Shahadat Bibi Fatima (SA)" : "شہادتِ حضرت فاطمہ زہراؑ";
+        if (month == 6 && day == 20) return en ? "Wiladat Bibi Fatima (SA)" : "ولادتِ حضرت فاطمہ زہراؑ";
+        // Rajab
+        if (month == 7 && day == 1) return en ? "Wiladat Imam Baqir (AS)" : "ولادتِ امام محمد باقرؑ";
+        if (month == 7 && day == 3) return en ? "Shahadat Imam Hadi (AS)" : "شہادتِ امام علی نقیؑ";
+        if (month == 7 && day == 10) return en ? "Wiladat Imam Taqi (AS)" : "ولادتِ امام محمد تقیؑ";
+        if (month == 7 && day == 13) return en ? "Wiladat Hazrat Ali (AS)" : "ولادتِ حضرت علیؑ";
+        if (month == 7 && day == 25) return en ? "Shahadat Imam Kazim (AS)" : "شہادتِ امام موسیٰ کاظمؑ";
         if (month == 7 && day == 27) return en ? "Shab-e-Miraj" : "شبِ معراج";
-        if (month == 8 && day == 15) return en ? "Shab-e-Barat" : "شبِ برات";
+        // Sha'ban
+        if (month == 8 && day == 3) return en ? "Wiladat Imam Hussain (AS)" : "ولادتِ امام حسینؑ";
+        if (month == 8 && day == 4) return en ? "Wiladat Hazrat Abbas (AS)" : "ولادتِ حضرت عباس علمدارؑ";
+        if (month == 8 && day == 15) return en ? "Shab-e-Barat • Imam Mahdi (AS)" : "شبِ برات • ولادتِ امام مہدیؑ";
+        // Ramadan
         if (month == 9 && day == 1) return en ? "First of Ramadan" : "یکم رمضان المبارک";
+        if (month == 9 && day == 15) return en ? "Wiladat Imam Hasan (AS)" : "ولادتِ امام حسن مجتبیٰؑ";
         if (month == 9 && day == 17) return en ? "Youm-e-Badr" : "یومِ بدر";
+        if (month == 9 && day == 19) return en ? "Zarbat Hazrat Ali (AS)" : "ضربتِ حضرت علیؑ";
         if (month == 9 && day == 20) return en ? "Conquest of Makkah" : "فتحِ مکہ";
+        if (month == 9 && day == 21) return en ? "Shahadat Hazrat Ali (AS)" : "شہادتِ حضرت علیؑ";
         if (month == 9 && day == 27) return en ? "Laylat-ul-Qadr" : "شبِ قدر";
+        // Shawwal
         if (month == 10 && day == 1) return en ? "Eid-ul-Fitr" : "عید الفطر";
         if (month == 10 && day == 2) return en ? "Six Fasts of Shawwal" : "شوال کے ۶ روزے";
+        if (month == 10 && day == 25) return en ? "Shahadat Imam Sadiq (AS)" : "شہادتِ امام جعفر صادقؑ";
+        // Dhu al-Qi'dah
+        if (month == 11 && day == 11) return en ? "Wiladat Imam Ridha (AS)" : "ولادتِ امام علی رضاؑ";
+        if (month == 11 && day == 29) return en ? "Shahadat Imam Taqi (AS)" : "شہادتِ امام محمد تقیؑ";
+        // Dhu al-Hijjah
+        if (month == 12 && day == 7) return en ? "Shahadat Imam Baqir (AS)" : "شہادتِ امام محمد باقرؑ";
         if (month == 12 && day == 8) return en ? "Day of Tarwiyah" : "یومِ ترویہ";
         if (month == 12 && day == 9) return en ? "Day of Arafah" : "یومِ عرفہ";
         if (month == 12 && day == 10) return en ? "Eid-ul-Adha" : "عید الاضحیٰ";
+        if (month == 12 && day == 15) return en ? "Wiladat Imam Hadi (AS)" : "ولادتِ امام علی نقیؑ";
+        if (month == 12 && day == 18) return en ? "Eid-e-Ghadeer" : "عیدِ غدیر";
+        if (month == 12 && day == 24) return en ? "Day of Mubahila" : "یومِ مباہلہ";
         return null;
     }
 }

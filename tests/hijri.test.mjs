@@ -106,3 +106,56 @@ test('moon phase identifies Hilal, Ayyam al-Beed full moon, and end of month', (
   assert.equal(getMoonPhase(12, 30).isAyyamAlBeed, false);
   assert.equal(getMoonPhase(30, 30).id, 'dark-moon');
 });
+
+test('Ahl al-Bayt Wiladat and Shahadat days resolve accurately for 1448 AH', () => {
+  const today = { year: 2027, month: 1, day: 1 };
+  const all = resolveEventsForYear(1448, 0, today);
+  const ahlulBayt = all.filter((e) => e.category === 'ahlulbayt' || e.isAhlulBayt);
+
+  assert.ok(ahlulBayt.length >= 25, `Expected comprehensive Ahl al-Bayt list, got ${ahlulBayt.length}`);
+
+  const mustHaveIds = [
+    'wiladat-hazrat-ali',
+    'zarbat-hazrat-ali',
+    'shahadat-hazrat-ali',
+    'wiladat-fatima-zahra',
+    'shahadat-fatima-zahra',
+    'wiladat-imam-hasan',
+    'shahadat-imam-hasan',
+    'wiladat-imam-hussain',
+    'ashura',
+    'wiladat-hazrat-abbas',
+    'wiladat-hazrat-zainab',
+    'arbaeen',
+    'wiladat-imam-sajjad',
+    'shahadat-imam-sajjad',
+    'wiladat-imam-baqir',
+    'shahadat-imam-baqir',
+    'wiladat-imam-sadiq',
+    'shahadat-imam-sadiq',
+    'wiladat-imam-kazim',
+    'shahadat-imam-kazim',
+    'wiladat-imam-ridha',
+    'shahadat-imam-ridha',
+    'wiladat-imam-taqi',
+    'shahadat-imam-taqi',
+    'wiladat-imam-hadi',
+    'shahadat-imam-hadi',
+    'wiladat-imam-askari',
+    'shahadat-imam-askari',
+    'wiladat-imam-mahdi',
+    'eid-e-ghadeer',
+    'eid-e-mubahila',
+  ];
+
+  for (const id of mustHaveIds) {
+    assert.ok(
+      ahlulBayt.some((e) => e.id === id),
+      `Missing expected Ahl al-Bayt observance: ${id}`
+    );
+  }
+  const aliBirth = ahlulBayt.find((e) => e.id === 'wiladat-hazrat-ali');
+  assert.deepEqual({ m: aliBirth.month, d: aliBirth.day }, { m: 7, d: 13 });
+  const hussainBirth = ahlulBayt.find((e) => e.id === 'wiladat-imam-hussain');
+  assert.deepEqual({ m: hussainBirth.month, d: hussainBirth.day }, { m: 8, d: 3 });
+});

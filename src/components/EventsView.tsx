@@ -42,11 +42,13 @@ export function EventsView({
 
   const filtered = useMemo(() => {
     if (filter === 'all') return events;
+    if (filter === 'ahlulbayt') return events.filter((e) => e.category === 'ahlulbayt' || e.isAhlulBayt);
     return events.filter((e) => e.category === filter);
   }, [events, filter]);
 
   const categories: { id: FilterOption; label: string }[] = [
     { id: 'all', label: t.filterAll },
+    { id: 'ahlulbayt', label: t.filterAhlulBayt },
     { id: 'eid', label: t.filterEid },
     { id: 'ramadan', label: t.filterRamadan },
     { id: 'sacred', label: t.filterSacred },
@@ -179,6 +181,18 @@ export function EventsView({
                     <p className="font-arabic-display mt-0.5 text-xs text-[var(--accent)]">
                       {ev.titleAr}
                     </p>
+
+                    {ev.kind === 'wiladat' || ev.kind === 'shahadat' ? (
+                      <span
+                        className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10.5px] font-bold ${
+                          ev.kind === 'wiladat'
+                            ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
+                            : 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                        }`}
+                      >
+                        {ev.kind === 'wiladat' ? t.kindWiladat : t.kindShahadat}
+                      </span>
+                    ) : null}
 
                     <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
                       {language === 'ur' ? ev.descriptionUr : ev.descriptionEn}

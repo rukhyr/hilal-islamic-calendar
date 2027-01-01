@@ -161,6 +161,17 @@ export function DateDetailSheet({
                       {language === 'ur' ? ev.titleUr : ev.titleEn}
                     </p>
                     <p className="font-arabic-display text-xs text-[var(--accent)]">{ev.titleAr}</p>
+                    {ev.kind === 'wiladat' || ev.kind === 'shahadat' ? (
+                      <span
+                        className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10.5px] font-bold ${
+                          ev.kind === 'wiladat'
+                            ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
+                            : 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                        }`}
+                      >
+                        {ev.kind === 'wiladat' ? t.kindWiladat : t.kindShahadat}
+                      </span>
+                    ) : null}
                     <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
                       {language === 'ur' ? ev.descriptionUr : ev.descriptionEn}
                     </p>
