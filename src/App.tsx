@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { BottomNav, type AppTab } from './components/BottomNav.tsx';
 import { CalendarView, type CalendarMode } from './components/CalendarView.tsx';
@@ -14,6 +14,7 @@ import {
   type GregorianDate,
   type HijriDate,
 } from './lib/hijri.ts';
+import { consumeNativeLaunchDetails, syncNativeWidgetAndStatus } from './lib/hilalNative.ts';
 import { hideNativeSplash, lightHaptic, syncNativeChrome } from './lib/native.ts';
 import { loadSettings, saveSettings, type AppSettings } from './lib/storage.ts';
 
@@ -52,6 +53,8 @@ export function App() {
 
   const isDark = resolveIsDark(settings.theme);
   const t = UI_STRINGS[settings.language];
+  const latestDateRef = useRef({ gregorian: today, hijri: hijriToday });
+  latestDateRef.current = { gregorian: today, hijri: hijriToday };
 
   // Refresh "today" if app stays open across midnight
   useEffect(() => {
@@ -101,6 +104,39 @@ export function App() {
   // Hide native splash screen once mounted
   useEffect(() => {
     void hideNativeSplash();
+  }, []);
+
+  // Sync Home Screen Widget & Top Status Bar Date whenever preferences or date change
+  useEffect(() => {
+    void syncNativeWidgetAndStatus({
+      language: settings.language,
+      moonOffset: settings.moonOffset,
+      numerals: settings.numerals,
+      theme: isDark ? 'dark' : 'light',
+      statusBarEnabled: settings.statusBarEnabled,
+    });
+  }, [settings.language, settings.moonOffset, settings.numerals, isDark, settings.statusBarEnabled, today]);
+
+  // Open Today's Date Details modal when launched from widget or status-bar notification
+  useEffect(() => {
+    let active = true;
+    const openToday = () => {
+      const latest = latestDateRef.current;
+      setActiveTab('today');
+      setSelectedIso(gregorianToIso(latest.gregorian));
+      setDetailDate({ gregorian: latest.gregorian, hijri: latest.hijri });
+    };
+
+    void consumeNativeLaunchDetails().then((shouldOpen) => {
+      if (active && shouldOpen) openToday();
+    });
+
+    const onOpenEvent = () => openToday();
+    window.addEventListener('hilalOpenDetails', onOpenEvent);
+    return () => {
+      active = false;
+      window.removeEventListener('hilalOpenDetails', onOpenEvent);
+    };
   }, []);
 
   const updateSettings = (patch: Partial<AppSettings>) => {
@@ -204,6 +240,10 @@ export function App() {
               setActiveTab('events');
               void lightHaptic();
             }}
+            onOpenWidgetSettings={() => {
+              setActiveTab('settings');
+              void lightHaptic();
+            }}
           />
         ) : null}
 
@@ -240,7 +280,14 @@ export function App() {
         ) : null}
 
         {activeTab === 'settings' ? (
-          <SettingsView settings={settings} onUpdate={updateSettings} />
+          <SettingsView
+            today={today}
+            hijriToday={hijriToday}
+            isDark={isDark}
+            settings={settings}
+            onUpdate={updateSettings}
+            onOpenTodayDetails={() => handleOpenDate(today, hijriToday)}
+          />
         ) : null}
       </main>
 

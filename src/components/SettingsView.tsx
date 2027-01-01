@@ -5,15 +5,27 @@ import {
   formatSignedDays,
   type NumeralSystem,
 } from '../data/i18n.ts';
-import { MAX_OFFSET, MIN_OFFSET, getActiveCalendarMethod } from '../lib/hijri.ts';
+import { MAX_OFFSET, MIN_OFFSET, getActiveCalendarMethod, type GregorianDate, type HijriDate } from '../lib/hijri.ts';
 import type { AppSettings, ThemePreference } from '../lib/storage.ts';
+import { WidgetSettingsSection } from './WidgetSettingsSection.tsx';
 
 interface SettingsViewProps {
+  today: GregorianDate;
+  hijriToday: HijriDate;
+  isDark: boolean;
   settings: AppSettings;
   onUpdate: (patch: Partial<AppSettings>) => void;
+  onOpenTodayDetails: () => void;
 }
 
-export function SettingsView({ settings, onUpdate }: SettingsViewProps) {
+export function SettingsView({
+  today,
+  hijriToday,
+  isDark,
+  settings,
+  onUpdate,
+  onOpenTodayDetails,
+}: SettingsViewProps) {
   const t = UI_STRINGS[settings.language];
   const engine = getActiveCalendarMethod();
   const offsets = [MIN_OFFSET, -1, 0, 1, MAX_OFFSET];
@@ -37,6 +49,18 @@ export function SettingsView({ settings, onUpdate }: SettingsViewProps) {
 
   return (
     <div className="animate-fade-rise space-y-4">
+      {/* Home Screen Widget & Status Bar Islamic Date */}
+      <WidgetSettingsSection
+        today={today}
+        hijriToday={hijriToday}
+        language={settings.language}
+        numerals={settings.numerals}
+        isDark={isDark}
+        statusBarEnabled={settings.statusBarEnabled}
+        onToggleStatusBar={(statusBarEnabled) => onUpdate({ statusBarEnabled })}
+        onOpenDetails={onOpenTodayDetails}
+      />
+
       {/* Language */}
       <section className="islamic-card rounded-3xl p-4">
         <div className="flex items-center gap-2">

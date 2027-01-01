@@ -10,6 +10,7 @@ export interface AppSettings {
   numerals: NumeralSystem;
   weekStart: 0 | 1 | 6; // 0=Sun, 1=Mon, 6=Sat
   showWhiteDays: boolean;
+  statusBarEnabled: boolean;
 }
 
 const STORAGE_KEY = 'hilal_calendar_settings_v1';
@@ -21,6 +22,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   numerals: 'latin',
   weekStart: 1,
   showWhiteDays: true,
+  statusBarEnabled: true,
 };
 
 export function loadSettings(): AppSettings {
@@ -42,6 +44,10 @@ export function loadSettings(): AppSettings {
           ? parsed.weekStart
           : DEFAULT_SETTINGS.weekStart,
       showWhiteDays: typeof parsed.showWhiteDays === 'boolean' ? parsed.showWhiteDays : DEFAULT_SETTINGS.showWhiteDays,
+      statusBarEnabled:
+        typeof parsed.statusBarEnabled === 'boolean'
+          ? parsed.statusBarEnabled
+          : DEFAULT_SETTINGS.statusBarEnabled,
     };
   } catch {
     return { ...DEFAULT_SETTINGS };

@@ -10,6 +10,8 @@
 - **Monthly Calendar (`کیلنڈر` / `Calendar`)**: Toggle between **Hijri** and **Gregorian** month views, showing both dates in every cell, event markers, optional **Ayyam al-Beed** (13th, 14th, 15th) rings, and a built-in **Gregorian → Hijri date lookup**.
 - **Islamic Events (`تہوار` / `Events`)**: 16 major Islamic dates & sacred nights (Islamic New Year, Tasu'a, Ashura, 12 Rabi-ul-Awwal, Shab-e-Miraj, Shab-e-Barat, Ramadan, Youm-e-Badr, Conquest of Makkah, Laylat-ul-Qadr, Eid-ul-Fitr, Shawwal Fasts, Tarwiyah, Arafah, Eid-ul-Adha) for any Hijri year with category filters and countdowns.
 - **Bilingual & Themed**: Instant **Urdu ↔ English** switch, **Emerald Dark / Parchment Light / System** theme toggle, **Western (`123`) ↔ Arabic-Indic (`١٢٣`)** numerals, and configurable week start day.
+- **Native Home Screen Widget (`v1.1.0`)**: Resizable `4×2` Emerald & Gold widget showing live clock (`TextClock`), Gregorian date, full Hijri date, Arabic month emblem, and event/Ayyam al-Beed badge. Updates automatically at midnight and whenever settings change.
+- **Status Bar Islamic Date (`v1.1.0`)**: Quiet persistent notification placing today's Hijri day numeral (`23`) beside the system clock and full Hijri/Gregorian details in the notification shade. Tapping either the widget or status bar notification opens **Today's Date Details** directly.
 
 ---
 

@@ -4,4 +4,6 @@
     <string name="title_activity_main">Hilal Calendar</string>
     <string name="package_name">com.hilalcalendar.app</string>
     <string name="custom_url_scheme">com.hilalcalendar.app</string>
+    <string name="widget_label">Hilal Date &amp; Time</string>
+    <string name="widget_description">Shows live time, Gregorian date, and Islamic Hijri date. Tap to open details.</string>
 </resources>

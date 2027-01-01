@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, MoonStar, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, LayoutGrid, MoonStar, Sparkles } from 'lucide-react';
 import { getEventsForHijriDate, getUpcomingEvents, type ResolvedIslamicEvent } from '../data/events.ts';
 import {
   UI_STRINGS,
@@ -32,6 +32,7 @@ interface TodayViewProps {
   onChangeOffset: (offset: number) => void;
   onOpenDate: (g: GregorianDate, h: HijriDate) => void;
   onSeeAllEvents: () => void;
+  onOpenWidgetSettings: () => void;
 }
 
 function formatCountdown(
@@ -55,6 +56,7 @@ export function TodayView({
   onChangeOffset,
   onOpenDate,
   onSeeAllEvents,
+  onOpenWidgetSettings,
 }: TodayViewProps) {
   const t = UI_STRINGS[language];
   const weekday = getWeekday(today);
@@ -296,6 +298,28 @@ export function TodayView({
                 : `${formatDigits(remainingDays, numerals)} days left`}
           </span>
         </div>
+      </section>
+
+      {/* Quick shortcut to Home Screen Widget & Status Bar Date setup */}
+      <section>
+        <button
+          type="button"
+          onClick={onOpenWidgetSettings}
+          className="islamic-card group flex w-full items-center gap-3.5 rounded-3xl p-4 text-start transition-transform active:scale-[0.99]"
+        >
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]">
+            <LayoutGrid className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold text-[var(--text)]">
+              {t.todayWidgetShortcut}
+            </p>
+            <p className="truncate text-xs text-[var(--text-muted)]">
+              {t.todayWidgetShortcutSub}
+            </p>
+          </div>
+          <Chevron className="h-5 w-5 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5" />
+        </button>
       </section>
 
       {/* Upcoming Observances Preview */}
