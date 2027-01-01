@@ -1,7 +1,7 @@
 {
   "name": "hilal-islamic-calendar",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Hilal - Bilingual Urdu/English Islamic Hijri Calendar & Events mobile app (Capacitor Android APK)",
   "type": "module",
   "scripts": {
